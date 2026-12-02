@@ -8,11 +8,14 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment: release
     permissions:
       contents: read
       id-token: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7.1.0
         with:
@@ -27,4 +30,14 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} does not match package.json version v${version}."
             exit 1
           fi
-      - run: pnpm publish --access public --no-git-checks
+      # pnpm publish runs prepublishOnly, packs, uploads, then postpublish.
+      # npm pack drops .npmignore and keeps publish scripts, so stage the pnpm tarball.
+      # Node 26.10.0 bundles npm 11.19.1, which supports `npm stage publish`.
+      - name: Stage the release
+        run: |
+          pnpm run prepublishOnly
+          version="$(node -p "require('./package.json').version")"
+          tarball="${RUNNER_TEMP}/xml-fiesta-${version}.tgz"
+          pnpm pack --out "$tarball"
+          npm stage publish "$tarball" --access public
+          pnpm run postpublish
