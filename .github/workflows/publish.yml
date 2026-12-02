@@ -30,8 +30,8 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} does not match package.json version v${version}."
             exit 1
           fi
-      # pnpm publish runs prepublishOnly, packs, uploads, then postpublish.
-      # npm pack drops .npmignore and keeps publish scripts, so stage the pnpm tarball.
+      # Stage the pnpm tarballs. npm pack does not match pnpm publish
+      # (root drops .npmignore; types rewrites package.json whitespace).
       # Node 26.10.0 bundles npm 11.19.1, which supports `npm stage publish`.
       - name: Stage the release
         run: |
@@ -40,4 +40,6 @@ jobs:
           tarball="${RUNNER_TEMP}/xml-fiesta-${version}.tgz"
           pnpm pack --out "$tarball"
           npm stage publish "$tarball" --access public
-          pnpm run postpublish
+          types="${RUNNER_TEMP}/xml-fiesta-types-${version}.tgz"
+          pnpm --dir xml-fiesta-types pack --out "$types"
+          npm stage publish "$types" --access public
