@@ -69,7 +69,7 @@ Version bumps are committed by hand. This repo has no release-please workflow or
 git tag -s vX.Y.Z -m "xml-fiesta X.Y.Z" && git push origin vX.Y.Z
 ```
 
-The tag is an annotated signed tag. Its name is `v` plus the `version` in `package.json` (`v1.9.3` for `1.9.3`). The organization tag ruleset rejects unsigned tags. The publish workflow does not call the GitHub tag API. Recent tags such as `v1.9.3` are lightweight; whether any older tag was signed is UNKNOWN.
+The tag name is `v` plus the `version` in `package.json` (`v1.9.3` for `1.9.3`). The org tag ruleset restricts who can create, move, or delete `v*` tags. It does not verify tag signatures, and the publish workflow does not check them. Signing release tags with `git tag -s` is a process step. Recent tags such as `v1.9.3` are lightweight; whether any older tag was signed is UNKNOWN.
 
 3. Approve the `release` environment deployment. Reviewers are `genaromadrid` and `alejandro25262`.
 4. The workflow stages `xml-fiesta`, then `xml-fiesta-types`, with `npm stage publish` and npm OIDC trusted publishing. Staging does not make either version installable.
