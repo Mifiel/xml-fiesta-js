@@ -72,8 +72,8 @@ git tag -s vX.Y.Z -m "xml-fiesta X.Y.Z" && git push origin vX.Y.Z
 The tag is an annotated signed tag. Its name is `v` plus the `version` in `package.json` (`v1.9.3` for `1.9.3`). Recent tags such as `v1.9.3` are lightweight; whether any older tag was signed is UNKNOWN.
 
 3. Approve the `release` environment deployment. Reviewers are `genaromadrid` and `alejandro25262`.
-4. The publish workflow publishes `xml-fiesta`, then `xml-fiesta-types`, with npm OIDC trusted publishing.
-5. Confirm both versions on npmjs.com.
+4. The workflow stages `xml-fiesta`, then `xml-fiesta-types`, with `npm stage publish` and npm OIDC trusted publishing. Staging does not make either version installable.
+5. A maintainer approves each staged package on npmjs.com with 2FA. That approval is what publishes the version.
 
 No GitHub Release. Older tags (`v1.3.4` and earlier) already have GitHub Releases. Do not create one for a new tag.
 
@@ -81,7 +81,7 @@ Never move or delete a pushed tag.
 
 ## Tags that are not releases
 
-`YYMMDD` tags exist and are not release tags: `261106`, `261028`, `260518`, `260122`, `260116`, `250915`, `250722`, and `250227`. They must not publish either package. A release tag matches `v` plus numeric `MAJOR.MINOR.PATCH` only.
+`YYMMDD` tags exist and are not release tags: `261106`, `261028`, `260518`, `260122`, `260116`, `250915`, `250722`, and `250227`. The tag `1.6.0` also exists and is not a release tag: it has no `v` prefix. None of these publish either package. A release tag matches `v` plus numeric `MAJOR.MINOR.PATCH` only.
 
 ## CDN
 
