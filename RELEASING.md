@@ -58,10 +58,11 @@ bot:
 
 Version bumps are committed by hand. This repo has no release-please workflow or config, and no workflow creates tags. Whether an external bot opens the bump PR is UNKNOWN.
 
-`xml-fiesta` and `xml-fiesta-types` share one version. `scripts/sync-types-package.mjs` copies the root `package.json` version into `xml-fiesta-types/package.json` during `pnpm build`. `CHANGELOG.md` uses `## vX.Y.Z` sections with bullet notes. It is not Keep a Changelog. `xml-fiesta-types` has no changelog of its own.
+`xml-fiesta` and `xml-fiesta-types` share one version. `scripts/sync-types-package.mjs` copies the root `package.json` version into `xml-fiesta-types/package.json` during `pnpm build`. Commit that synced file; the publish workflow compares the committed versions. `CHANGELOG.md` uses `## vX.Y.Z` sections with bullet notes. It is not Keep a Changelog. `xml-fiesta-types` has no changelog of its own.
 
 ## Steps
 
+0. In the bump PR, change the root `package.json` version, run `pnpm build`, and commit the synced `xml-fiesta-types/package.json` so both versions match.
 1. Squash-merge the bump PR. The squash title is the PR title.
 2. On that merge commit, which must be on `trunk`, a maintainer runs:
 
