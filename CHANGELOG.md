@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.4](https://github.com/Mifiel/xml-fiesta-js/compare/v1.9.3...v1.9.4) (2026-12-15)
+
+
+### Miscellaneous Chores
+
+* release 1.9.4 ([45d70b2](https://github.com/Mifiel/xml-fiesta-js/commit/45d70b2a48b89b4e2bf8e7c29de53a30fa8ffcba))
+
 ## v1.9.3
 
 - Republish release (1.9.2 version number was reserved after a partial
