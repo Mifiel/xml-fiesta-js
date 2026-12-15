@@ -1,6 +1,6 @@
 {
   "name": "xml-fiesta-types",
-  "version": "1.9.4",
+  "version": "1.9.5",
   "description": "TypeScript definitions for xml-fiesta",
   "types": "xml-fiesta.d.ts",
   "files": [
