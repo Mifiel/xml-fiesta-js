@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.5](https://github.com/Mifiel/xml-fiesta-js/compare/v1.9.4...v1.9.5) (2026-12-15)
+
+
+### Bug Fixes
+
+* publish ([11e6791](https://github.com/Mifiel/xml-fiesta-js/commit/11e67917665e9dcf263640c207229c45c63b28f2))
+
 ## [1.9.4](https://github.com/Mifiel/xml-fiesta-js/compare/v1.9.3...v1.9.4) (2026-12-15)
 
 
