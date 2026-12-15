@@ -71,9 +71,13 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm run build
           version="$(node -p "require('./package.json').version")"
-          mkdir -p release-tarballs
-          pnpm pack --out "release-tarballs/xml-fiesta-${version}.tgz"
-          pnpm --dir xml-fiesta-types pack --out "release-tarballs/xml-fiesta-types-${version}.tgz"
+          # pnpm --dir resolves a relative --out from that package, so use an absolute directory.
+          outdir="$(pwd)/release-tarballs"
+          mkdir -p "$outdir"
+          pnpm pack --out "${outdir}/xml-fiesta-${version}.tgz"
+          pnpm --dir xml-fiesta-types pack --out "${outdir}/xml-fiesta-types-${version}.tgz"
+          test -f "${outdir}/xml-fiesta-${version}.tgz"
+          test -f "${outdir}/xml-fiesta-types-${version}.tgz"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-tarballs
